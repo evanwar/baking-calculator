@@ -77,3 +77,9 @@ test('original restores exact data; unsupported goals, levels and flourless reci
   assert.throws(() => formulate(recipes.panDeCaja, 'volume', 10), RangeError);
   assert.throws(() => metrics({sections:[]}), RangeError);
 });
+
+test('crisp loaf mixing instructions include added water only in the variant', () => {
+  const { recipe } = formulate(recipes.panDeCaja, 'crisp', 2);
+  assert.match(recipe.steps[0].text, /agua/);
+  assert.doesNotMatch(recipes.panDeCaja.steps[0].text, /agua/);
+});

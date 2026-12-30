@@ -104,6 +104,9 @@ const BakingExperiments = (() => {
       notes.push('Solo se reduce el azúcar de la masa, 25 % o 40 % según intensidad; cobertura, glaseado y relleno se conservan. No es una receta sin azúcar.');
     }
     if (goal === 'crisp') {
+      if (recipe.steps?.length) {
+        recipe.steps[0].text = 'Mezcla la harina, la leche, el agua, el huevo, el azúcar, la leche en polvo, la levadura y la sal hasta integrar.';
+      }
       const replaced = milk.amount * (level === 1 ? .25 : .50);
       milk.amount -= replaced;
       const section = recipe.sections.find(s => s.ingredients.includes(milk));

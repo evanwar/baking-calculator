@@ -1,6 +1,10 @@
 # Miga · Calculadora de panadería
 
-Aplicación estática en español. Abre `index.html` en un navegador: no requiere instalación ni conexión a servicios externos.
+Publica la carpeta por HTTPS o usa un servidor en localhost para probar la PWA. Abre Miga con conexión y espera el mensaje «Disponible sin conexión». Puedes instalarla desde el menú del navegador o agregarla a la pantalla de inicio en Safari. Abrir index.html directamente permite calcular, pero no instalar la PWA.
+
+La última receta válida, sus tandas, la variante y los ingredientes marcados se guardan en este navegador. Al cambiar el cálculo se reinician las marcas. Borrar los datos del sitio elimina el guardado y la copia sin conexión.
+
+Para publicar cambios, actualiza la versión de caché en `sw.js` y agrega al listado cualquier recurso nuevo. Cierra todas las ventanas de Miga para activar la actualización descargada.
 
 ## Estructura
 
@@ -20,7 +24,11 @@ Una tanda corresponde a la receta original. Se aceptan cantidades entre 0.01 y 1
 
 El apartado de peso total estima la suma de todos los ingredientes antes de hornear. Para este cálculo aproximado se considera 1 ml de líquido como 1 g; no se convierten las cantidades de la lista. Se desglosan masa (incluido Tangzhong), cobertura, glaseado o relleno cuando corresponde. No se suman dos veces las piezas de huevo ni las alternativas de levadura. El peso no descuenta restos en utensilios ni pérdida de humedad. La receta actual de pan de caja estima 970 g por tanda (1940 g en dos tandas).
 
-Al cambiar la receta o las tandas se reinicia la lista marcada para evitar confundir cantidades anteriores con las nuevas. La impresión incluye ingredientes y, cuando existe, el procedimiento; omite los controles.
+Cada receta guarda su propia preparación, paso y temporizador. Cambiar la cantidad o aplicar una variante distinta reinicia las marcas de esa receta. El reloj usa una hora de finalización y se actualiza al volver. El aviso se muestra en Modo cocina y no funciona como alarma con la aplicación cerrada.
+
+En la calculadora puedes indicar tandas, harina total de la masa (incluido el Tangzhong), peso de masa o piezas y gramos de masa por pieza. Las coberturas y rellenos se calculan aparte. El laboratorio compara variantes de las recetas de la casa antes de aplicarlas. Las recetas personales se guardan en este navegador y admiten una masa con ingredientes en g o ml y pasos de preparación.
+
+`kitchen.js` contiene las conversiones, el reloj y las guías orientativas para conchas, roles, donas y bocadillos. Los tiempos dependen del tamaño de las piezas y del equipo. Las imágenes JPG se incluyen en la caché local.
 
 ## Recetas
 

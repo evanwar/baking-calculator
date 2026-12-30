@@ -2,7 +2,7 @@ const RECIPES = {
   conchas: {
     name: 'Conchas', shortName: 'Conchas', category: 'El clásico mexicano', icon: 'concha',
     description: 'Masa suave, una cubierta crujiente y ese sabor que siempre se siente como en casa.',
-    note: 'La receta original indica 200 g de huevo. Pésalo sin cáscara; se omite la equivalencia anterior de 2 piezas porque no coincide con ese peso.',
+    note: 'Bate el huevo sin cáscara y pesa los gramos indicados para tus tandas.',
     sections: [
       { title: 'Masa principal', ingredients: [
         { name: 'Harina de trigo', role: 'flour', amount: 500, unit: 'g' },
@@ -25,6 +25,7 @@ const RECIPES = {
   donas: {
     name: 'Donas sin huevo', shortName: 'Donas', category: 'Suaves y glaseadas', icon: 'donut',
     description: 'Esponjosas por dentro, con un glaseado de vainilla para terminar. Una receta sin huevo.',
+    note: 'La receta original no especifica el tipo de levadura. Confírmalo antes de pesarla.',
     sections: [
       { title: 'Masa principal', ingredients: [
         { name: 'Harina', role: 'flour', amount: 600, unit: 'g' }, { name: 'Azúcar', role: 'sugar', amount: 80, unit: 'g' },
